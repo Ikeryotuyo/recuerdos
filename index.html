@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111522">
+<title>Nuestros recuerdos</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+:root{--gold:#f3c95e;--cream:#fff8e9;--ink:#151826;--muted:#a9a9bb}
+*{box-sizing:border-box}body{margin:0;background:#111522;color:var(--cream);font-family:'DM Sans',sans-serif}
+button{font:inherit;cursor:pointer}
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:35px 20px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#38344b 0,#1d2030 36%,#111522 74%)}
+.hero:before,.hero:after{content:"";position:absolute;width:3px;height:3px;background:#ffe8a6;border-radius:50%;box-shadow:40px 70px #fff4ce,100px -20px #f7d67a,-80px 110px #ffe8a6,150px 140px #fff,-170px -70px #ffe8a6,230px -90px #fff4ce,-230px 40px #fff,300px 20px #f7d67a;opacity:.5}
+.hero:after{transform:translate(-50px,100px) scale(.7);opacity:.25}
+.hero-content{position:relative;z-index:2;max-width:680px}
+.orb{width:clamp(145px,28vw,220px);aspect-ratio:1;border-radius:50%;margin:0 auto 34px;background:radial-gradient(circle at 34% 27%,#fffbd8 0,#fff0a5 8%,#f9d55f 25%,#e8a82b 56%,#9b5b16 82%,#533411 100%);box-shadow:0 0 24px #f5ca5b88,0 0 75px #f2bf4c55,inset -15px -18px 30px #824a1d66,inset 10px 10px 28px #fff9d6aa;animation:float 4s ease-in-out infinite;position:relative}
+.orb:after{content:"";position:absolute;inset:15%;border-radius:50%;background:radial-gradient(circle at 28% 25%,#ffffff66,transparent 55%);filter:blur(7px)}
+@keyframes float{50%{transform:translateY(-11px)}}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:#e6c77e}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}h1{font-size:clamp(35px,6vw,58px);line-height:1.13;margin:15px 0}
+.intro{color:#d3d0db;line-height:1.8;max-width:500px;margin:0 auto 26px}
+.gold-btn{background:var(--gold);color:#24202a;border:0;border-radius:999px;padding:14px 24px;font-weight:600;box-shadow:0 5px 25px #e5b74333;transition:.2s}
+.gold-btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+main{display:none;background:linear-gradient(180deg,#171a28,#202233 45%,#151824);padding:50px 18px 90px}
+main.show{display:block;animation:fade .8s ease}@keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.wrap{max-width:1050px;margin:auto}.section-head{text-align:center;margin:15px auto 42px}.section-head h2{font-size:clamp(32px,5vw,46px);margin:10px 0}.section-head p{color:#c3c0cd;line-height:1.7}
+.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.memory{background:#f7f0e2;color:#292735;padding:12px 12px 18px;border-radius:4px;box-shadow:0 15px 40px #05070c33;transform:rotate(var(--tilt));transition:transform .25s,box-shadow .25s;cursor:pointer}
+.memory:hover{transform:rotate(0) translateY(-5px);box-shadow:0 20px 45px #05070c55}
+.memory .visual{height:240px;background:#d7c8aa;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;color:#756b5a;text-align:center}
+.memory img,.memory video{width:100%;height:100%;object-fit:cover;display:block}
+.placeholder{padding:18px;font-size:14px;line-height:1.6}
+.memory h3{margin:14px 4px 5px;font-size:22px}
+.memory .date{margin:0 4px;color:#8b7961;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.memory .desc{margin:10px 4px 0;font-size:13px;line-height:1.65;color:#5e5960}
+.media-card{background:#242738;border:1px solid #44445a;border-radius:18px;padding:20px;margin-top:30px}
+.media-card h3{font-size:25px;margin:0 0 12px}.media-card p{color:#c5c3d0;line-height:1.65}
+.media-card audio,.media-card video{width:100%;margin-top:10px}
+.letter{max-width:720px;margin:38px auto;background:#fff7e6;color:#38313a;padding:clamp(24px,5vw,48px);border-radius:8px;box-shadow:0 15px 45px #05070c33}
+.letter h2{text-align:center;color:#b48632}.letter p{line-height:1.9;white-space:pre-line}
+.final{text-align:center;margin:55px 0 0;color:#e6d9bb}.final .small-orb{width:65px;height:65px;border-radius:50%;margin:0 auto 15px;background:radial-gradient(circle at 30% 25%,#fffbd8,#f5d365 35%,#bd7b24 85%);box-shadow:0 0 35px #f3ca5a66}
+footer{text-align:center;color:#85879a;font-size:12px;margin-top:35px}
+.modal{position:fixed;inset:0;background:#090a11eF;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modal.open{display:flex}.modal-box{max-width:850px;width:100%;max-height:92svh;overflow:auto;background:#f8f0df;color:#2d2932;border-radius:10px;padding:14px}
+.modal-box img,.modal-box video{max-width:100%;max-height:70svh;display:block;margin:auto}.modal-box h2{margin:12px 5px 5px}.modal-box p{line-height:1.7;margin:5px}
+.close{float:right;border:0;background:#e6d8c0;border-radius:30px;padding:8px 13px;margin-bottom:8px}
+@media(max-width:800px){.memory-grid{grid-template-columns:repeat(2,1fr)}.memory .visual{height:220px}}
+@media(max-width:540px){.memory-grid{grid-template-columns:1fr;max-width:420px;margin:auto}.memory .visual{height:290px}.hero{padding:25px 18px}.intro{font-size:15px}}
+</style>
+</head>
+<body>
+<section class="hero" id="intro">
+  <div class="hero-content">
+    <div class="orb" aria-label="Esfera amarilla de recuerdo"></div>
+    <div class="kicker">Una pequeña colección de nosotros</div>
+    <h1>Hay recuerdos que<br>nunca dejan de brillar.</h1>
+    <button class="gold-btn" id="openBtn">Abrir nuestros recuerdos</button>
+  </div>
+</section>
+<main id="album">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Nuestra esfera</div>
+      <h2>Momentos INOLVIDABLES</h2>
+    </div>
+    <div class="memory-grid" id="grid"></div>
+    <section class="media-card" id="audioSection">
+      <h3>Si pudieras escuchar esto…</h3>
+      <p>Un audio para cuando quieras escuchar mi voz</p>
+      <audio controls preload="metadata" src="audios/Audio.mp3"></audio>
+    </section>
+    <section class="media-card" id="videoSection">
+      <h3>Momentos en movimiento</h3>
+      <p>Un vídeo que quiero que puedas volver a ver.</p>
+      <video controls playsinline preload="metadata" src="videos/video.mp4"></video>
+    </section>
+    <section class="letter">
+      <h2>Algo que quiero que sepas</h2>
+      <p id="letterText">Cielo, estos recuerdos para mi son muy importantes. El ver como se va forjando poco a poco nuestra relación es algo precioso, y solo de imaginar que me queda una vida entera contigo... Gracias por estar ahí cuando lo necesito, por regalarme experiencias tan maravillosas, y por ser tú misma conmigo. Te amo mivida</p>
+    </section>
+    <div class="final">
+      <div class="small-orb"></div>
+      <p>Gracias por formar parte de mis recuerdos favoritos.</p>
+      <h2>Y por todos los que aún nos quedan.</h2>
+    </div>
+  </div>
+</main>
+<div class="modal" id="modal"><div class="modal-box"><button class="close" id="closeModal">Cerrar ✕</button><div id="modalContent"></div></div></div>
+<script>
+// EDITA ESTA LISTA: una tarjeta por recuerdo. Usa archivos dentro de media/fotos, media/videos, media/audio.
+// Tipo: "foto", "video" o "audio". Para fotos, escribe la ruta en archivo.
+const recuerdos = [
+ {tipo:"foto",archivo:"fotos/IMG-20261128-WA0083.jpg",titulo:"Una foto especial",fecha:"Con una persona especial",texto:"Te amo"},
+ {tipo:"foto",archivo:"fotos/IMG-20261118-WA0036.jpg",titulo:"Ese día contigo",fecha:"Tras mofarnos de Fran jeje",texto:"Te quiero"},
+ {tipo:"foto",archivo:"fotos/1795973919118.jpg",titulo:"Una de mis fotos favoritas",fecha:"Añade la fecha",texto:"Te como"},
+ {tipo:"foto",archivo:"fotos/IMG_20261117_181546.png",titulo:"Nuestros ojazos",fecha:"Así saldrán los hojos de nuestro hijo",texto:"Me flipas"},
+ {tipo:"foto",archivo:"fotos/IMG-20260919-WA0044.jpg",titulo:"Parejaza guapisima",fecha:"Mi novia más",texto:"Me encantas"},
+ {tipo:"foto",archivo:"fotos/1795976278378.jpg",titulo:"Que el autismo nunca cese",fecha:"#Mipeloempalmado",texto:"Te adoro"}
+];
+const grid=document.getElementById("grid"),modal=document.getElementById("modal"),modalContent=document.getElementById("modalContent");
+recuerdos.forEach((r,i)=>{
+ const card=document.createElement("article");card.className="memory";card.style.setProperty("--tilt",`${[-1.4,1.2,-.8,1.6,-1.1,.7][i%6]}deg`);
+ let visual;
+ if(r.tipo==="foto"){visual=`<img src="${r.archivo}" alt="${r.titulo}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="placeholder" style="display:none">📷<br>Coloca tu foto aquí:<br><b>${r.archivo}</b></div>`}
+ else if(r.tipo==="video"){visual=`<video src="${r.archivo}" controls playsinline></video>`}
+ else{visual=`<div class="placeholder">🎧<br>Audio: ${r.archivo}</div>`}
+ card.innerHTML=`<div class="visual">${visual}</div><h3>${r.titulo}</h3><p class="date">${r.fecha}</p><p class="desc">${r.texto}</p>`;
+ card.addEventListener("click",()=>{modalContent.innerHTML=`${r.tipo==="foto"?`<img src="${r.archivo}" alt="${r.titulo}">`:r.tipo==="video"?`<video controls playsinline src="${r.archivo}"></video>`:`<audio controls src="${r.archivo}"></audio>`}<h2>${r.titulo}</h2><p><small>${r.fecha}</small></p><p>${r.texto}</p>`;modal.classList.add("open")});
+ grid.appendChild(card);
+});
+document.getElementById("openBtn").addEventListener("click",()=>{document.getElementById("album").classList.add("show");document.getElementById("album").scrollIntoView({behavior:"smooth"})});
+document.getElementById("closeModal").addEventListener("click",()=>modal.classList.remove("open"));
+modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remove("open")});
+</script>
+</body></html>
